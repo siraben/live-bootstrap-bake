@@ -206,10 +206,10 @@ index 0000000..904db01
 +./${ARCH_DIR}/bin/bake --file bootstrap.common.bake all
 diff --git a/bootstrap.common.bake b/bootstrap.common.bake
 new file mode 100644
-index 0000000..f86d986
+index 0000000..fb18840
 --- /dev/null
 +++ b/bootstrap.common.bake
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,31 @@
 +: all after
 +
 += M2LIBC ../M2libc
@@ -228,18 +228,15 @@ index 0000000..f86d986
 +${BINDIR}/bake --file mescc-tools-extra.bake tools
 +cd ..
 +
-+: M2-Planet-pr mescc-tools-extra
-+./${ARCH_DIR}/bin/bake --file mescc-tools-full.bake M2-Planet-pr
-+
-+: wrap M2-Planet-pr
++: wrap mescc-tools-extra
 +cd mescc-tools-extra
 +${BINDIR}/bake --file mescc-tools-extra.bake wrap
 +cd ..
 +
-+: M2-Planet wrap
-+./${ARCH_DIR}/bin/bake --file mescc-tools-full.bake M2-Planet
++: M2-Planet-mes wrap
++./${ARCH_DIR}/bin/bake --file mescc-tools-full.bake M2-Planet-mes
 +
-+: check M2-Planet
++: check M2-Planet-mes
 +./${ARCH_DIR}/bin/sha256sum -c ${ARCH}.answers
 +
 +: after check
@@ -412,7 +409,7 @@ index 3399ba1..6a69d85 100644
  riscv64/bin/M2-Planet \
 diff --git a/mescc-tools-full.bake b/mescc-tools-full.bake
 new file mode 100644
-index 0000000..dd2fe77
+index 0000000..32f1b34
 --- /dev/null
 +++ b/mescc-tools-full.bake
 @@ -0,0 +1,26 @@
@@ -437,11 +434,11 @@ index 0000000..dd2fe77
 +./${ARCH_DIR}/bin/blood-elf ${BLOOD_FLAG} -o ./${ARCH_DIR}/artifact/M2-1-footer.M1 ./${ARCH_DIR}/artifact/M2-1.M1
 +./${ARCH_DIR}/bin/M1 --architecture ${ARCH} ${ENDIAN_FLAG} ./M2libc/${ARCH}/${ARCH}_defs.M1 ./M2libc/${ARCH}/libc-full.M1 -o ./${ARCH_DIR}/artifact/M2-1.hex2 ./${ARCH_DIR}/artifact/M2-1.M1 ./${ARCH_DIR}/artifact/M2-1-footer.M1
 +./${ARCH_DIR}/bin/hex2 --architecture ${ARCH} ${ENDIAN_FLAG} --base-address ${BASE_ADDRESS} ./M2libc/${ARCH}/ELF-${ARCH}-debug.hex2 -o ./${ARCH_DIR}/bin/M2-Planet ./${ARCH_DIR}/artifact/M2-1.hex2
-+: M2-Planet-pr get_machine
-+./${ARCH_DIR}/artifact/M2 --architecture ${ARCH} --debug -o ./${ARCH_DIR}/artifact/M2-pr.M1 ./M2libc/sys/types.h ./M2libc/stddef.h ./M2libc/signal.h ./M2libc/sys/utsname.h ./M2libc/${ARCH}/linux/unistd.c ./M2libc/${ARCH}/linux/fcntl.c ./M2libc/fcntl.c ./M2libc/ctype.c ./M2libc/stdlib.c ./M2libc/stdarg.h ./M2libc/stdio.h ./M2libc/stdio.c ./M2libc/bootstrappable.c ./M2-Planet-pr/cc.h ./M2-Planet-pr/cc_globals.c ./M2-Planet-pr/cc_reader.c ./M2-Planet-pr/cc_strings.c ./M2-Planet-pr/cc_types.c ./M2-Planet-pr/cc_emit.c ./M2-Planet-pr/cc_core.c ./M2-Planet-pr/cc_macro.c ./M2-Planet-pr/cc.c
-+./${ARCH_DIR}/bin/blood-elf ${BLOOD_FLAG} -o ./${ARCH_DIR}/artifact/M2-pr-footer.M1 ./${ARCH_DIR}/artifact/M2-pr.M1
-+./${ARCH_DIR}/bin/M1 --architecture ${ARCH} ${ENDIAN_FLAG} ./M2libc/${ARCH}/${ARCH}_defs.M1 ./M2libc/${ARCH}/libc-full.M1 -o ./${ARCH_DIR}/artifact/M2-pr.hex2 ./${ARCH_DIR}/artifact/M2-pr.M1 ./${ARCH_DIR}/artifact/M2-pr-footer.M1
-+./${ARCH_DIR}/bin/hex2 --architecture ${ARCH} ${ENDIAN_FLAG} --base-address ${BASE_ADDRESS} ./M2libc/${ARCH}/ELF-${ARCH}-debug.hex2 -o ./${ARCH_DIR}/bin/M2-Planet ./${ARCH_DIR}/artifact/M2-pr.hex2
++: M2-Planet-mes get_machine
++./${ARCH_DIR}/artifact/M2 --architecture ${ARCH} --debug -o ./${ARCH_DIR}/artifact/M2-mes.M1 ./M2libc/sys/types.h ./M2libc/stddef.h ./M2libc/signal.h ./M2libc/sys/utsname.h ./M2libc/${ARCH}/linux/unistd.c ./M2libc/${ARCH}/linux/fcntl.c ./M2libc/fcntl.c ./M2libc/ctype.c ./M2libc/stdlib.c ./M2libc/stdarg.h ./M2libc/stdio.h ./M2libc/stdio.c ./M2libc/bootstrappable.c ./M2-Planet-mes/cc.h ./M2-Planet-mes/cc_globals.c ./M2-Planet-mes/cc_reader.c ./M2-Planet-mes/cc_strings.c ./M2-Planet-mes/cc_types.c ./M2-Planet-mes/cc_emit.c ./M2-Planet-mes/cc_core.c ./M2-Planet-mes/cc_macro.c ./M2-Planet-mes/cc.c
++./${ARCH_DIR}/bin/blood-elf ${BLOOD_FLAG} -o ./${ARCH_DIR}/artifact/M2-mes-footer.M1 ./${ARCH_DIR}/artifact/M2-mes.M1
++./${ARCH_DIR}/bin/M1 --architecture ${ARCH} ${ENDIAN_FLAG} ./M2libc/${ARCH}/${ARCH}_defs.M1 ./M2libc/${ARCH}/libc-full.M1 -o ./${ARCH_DIR}/artifact/M2-mes.hex2 ./${ARCH_DIR}/artifact/M2-mes.M1 ./${ARCH_DIR}/artifact/M2-mes-footer.M1
++./${ARCH_DIR}/bin/hex2 --architecture ${ARCH} ${ENDIAN_FLAG} --base-address ${BASE_ADDRESS} ./M2libc/${ARCH}/ELF-${ARCH}-debug.hex2 -o ./${ARCH_DIR}/bin/M2-Planet-mes ./${ARCH_DIR}/artifact/M2-mes.hex2
 diff --git a/riscv32.answers b/riscv32.answers
 index 8483d39..383cf6c 100644
 --- a/riscv32.answers
@@ -467,10 +464,10 @@ index 4bb2c8f..e77e447 100644
  6145503eb287b8afaa3df54a838b33b5838d04c86c19a00833c83d19e07ab8d1  riscv64/bin/M2-Mesoplanet
  fed7b57d9a208e3a9a52f84e298e3811c14dbd2403fefedbe3e3d1efd991d8c8  riscv64/bin/M2-Planet
 diff --git a/x86.answers b/x86.answers
-index 4f57177..ca43781 100644
+index 4f57177..5c50702 100644
 --- a/x86.answers
 +++ b/x86.answers
-@@ -1,19 +1,19 @@
+@@ -1,19 +1,20 @@
 -b93feaca9bddea7c8f3d27a7482f0f7e570026ec2e152bbaa24686f361b9eacb  x86/bin/blood-elf
 -2d78a820d9bb59d98a4acd05c8ce8d964b9c1bc48c75d258c27c1b40c37812a0  x86/bin/catm
 -d6a770e195b2270b8c9053991f69e37b23d155ee96e421bf8925bc2a5cc1f583  x86/bin/chmod
@@ -490,22 +487,23 @@ index 4f57177..ca43781 100644
 -d332d96d200d7752f551b5b45777ab8dfd0cfb6c1cadb14a19405a3823d2833e  x86/bin/unbz2
 -1cf1d3ea82b5c3586d5f4fd13bcade9d292ffda0ed1d38b50857533564520b26  x86/bin/unxz
 -b0247a00159f966845494158d5efbafc7de06a960bbd859d8dd79bd7947d7422  x86/bin/untar
-+4ee092db9488c90adfd0ed04fbf0149313460632161612cf6ff7636630f7ea1d  x86/bin/blood-elf
-+4a75a48b81a94c03f9b876fd5df3a47f8267db9d633152eb146aa2f9dd4c6e42  x86/bin/catm
-+845f367d307bf3c2c375f369ff408bc7717240868374cb764bdee3c3d356287e  x86/bin/chmod
-+a8d5dbdfedad3856dac78366c991e73f510c59b8c446039938a757fa54236175  x86/bin/cp
-+3a5507302ff8d50c52dcbf62d7030c287d6d7c409bcecf39518f28db3d68e601  x86/bin/get_machine
-+d17040bdbc614595292ea0d2ee1ac93efc50a6bd45d8f4d4c0cd301337095e11  x86/bin/hex2
-+b28eb8070067179a56f6d3c13bc1e244c01dfa4569f375ef4131ed1137e30a40  x86/bin/M1
-+d2b66c70eb95c25e4ad6969dad8d11174f0758a2a50170cacba51b5b5c8dbb90  x86/bin/M2-Mesoplanet
-+12aa80f0e66eecff1611c04a3ee2a5814bf130a6b581a04a444beee829b19edf  x86/bin/M2-Planet
-+eb04772d8e9af0e009794e98f132fd4f22a67913d1336329992326a6a67aa85a  x86/bin/match
-+223da26b670fb71619aab34a2c53a18a7a3e89e860853791060ffc032c7c470d  x86/bin/mkdir
-+0703868bda31e0137e6a6385a6e8745f9d53d1eecd0a8bb330aacbcfdd46e8ba  x86/bin/replace
-+458b64e17765e2112a845e0ad0891dfb51390e749d36bca2ee30fd7e8b93f0b3  x86/bin/rm
-+dd5a9ab5b687edceb906be3320efacc614f948e44e9e9d07b8491dda8a73bb9f  x86/bin/sha256sum
-+59c35dc76b954e8eaac25a34920df45176d67ed71dd54f73f93d7be81a83af8d  x86/bin/bake
-+9163a0bcedc1232686e8190d98d0b52d075dbe86f9e858e7c261e6ef5b5159c8  x86/bin/ungz
-+afeae39808d34529a29a8505224ee72b162194d3b71ed9c9fa291dd0cbb09db2  x86/bin/unbz2
-+ef5a652dc89684594d7502e138256649c2647679fda4a8c5fdc9c32f4ded24ff  x86/bin/unxz
-+ccf5bb1ce58ad4d0b60fb538103bf64024e8d70afaed2b8563d230fc6f506dee  x86/bin/untar
++fd72fc07371eda7a8d0044f895734c398d2eabbca8edaa2a3e1628b202552b8e  x86/bin/blood-elf
++aecae9c335d4690d8cef711101c191b151f238144da9c46a2c39205b062d25be  x86/bin/catm
++fc623a2564025ce17adb8ccdf1aaa573e59a1701f571978ef1ef83a4f09fd3c9  x86/bin/chmod
++bb34387621df824e20f603515e493ba1231f3e94f668d76ae6c3ddf072531ae2  x86/bin/cp
++7b8377ec71ecbdf42245c0a320b3e596d4430fede920a161323ebb77f354dcaf  x86/bin/get_machine
++25e4cf27ade62d63d7f8b450287100255b1342b39c07d356fc4fcf135a004fe2  x86/bin/hex2
++014a4293e3d69287edec89efae271ec95f8e6af6f0f3aefcd58115018fdea549  x86/bin/M1
++d90e19e4576d050195a6ae117a61e7d75ce23ee58a393092a23a3a5daf6fced7  x86/bin/M2-Mesoplanet
++8d4233970398abfcd618e08ab93781862034306b502ed69065388dcb45e2f5ad  x86/bin/M2-Planet
++cd2661a432a14ea6df6770bcff17a422a68bbf881dfd50489f0f1acbbf22d298  x86/bin/match
++ba03b2a2d3d7c5e919e66d8897d30d623186628dbd7e6ad8879eda0788a8e6a7  x86/bin/mkdir
++aec7c9daaf09f4355787980fdc3b9fd547a25536f1c5ac51edf5dc9f8f4d8d43  x86/bin/replace
++51698f8c51b9afcb4e6614f5b47efd214752d4e5cfe66d16401d840c802ae796  x86/bin/rm
++a02f9b59c4b823ef57f7c401e0df77261242119e8459347f942d2fb38568dfc4  x86/bin/sha256sum
++ab6da018e8571caae6f26696f2ea11022f83655d7574c7fdd2ab226feaa72582  x86/bin/bake
++e0616688f2963ce8f569682ba77a5c19e0963c2cfa45ad356019cb162a203c06  x86/bin/ungz
++596ff7afc38ab5322f1aab349ac116f4cbdb870d955a63f478e63d9a9ef228d8  x86/bin/unbz2
++82ebdd8e2773ceb0414a58d6a2bf9b0b1e9caffaca7c4c9cbaa4f743f363b342  x86/bin/unxz
++1a3aa0126ab75f17b2922c74d757905b9a4c6d8ff6926131626344f03acd2203  x86/bin/untar
++6f9758da4d36ee5a7dc9eb5e579e659e3ed1cc1b61979c48a4ec82ecb210f9aa  x86/bin/M2-Planet-mes

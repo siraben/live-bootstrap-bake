@@ -8,14 +8,14 @@ revisions:
 
 | project | upstream | base |
 | --- | --- | --- |
-| live-bootstrap | `https://github.com/fosslinux/live-bootstrap.git` | `8b5297ecae74ecd88a5af62e822379e5f18ca2b6` (master) |
+| live-bootstrap | `https://github.com/fosslinux/live-bootstrap.git` | `a49273cbb5c381b851198bc1e53c294702f4f7c9` (master) |
 | builder-hex0 | `https://github.com/ironmeld/builder-hex0.git` | `b8a2047910d47c62fe65bcd762f6c747c45c7549` |
 | stage0-posix | `https://github.com/oriansj/stage0-posix.git` | `643598041bf7639883874fe2cdc9d9693c9b03d5` |
-| M2-Planet | `https://github.com/oriansj/M2-Planet.git` | `ebfecc2fcb2c66925b94bdd4aa11fd6ac48bb172` |
-| M2-Planet-pr | `https://github.com/oriansj/M2-Planet.git` | `4d2a14d793d6abcc5474b123d7714e6c13f2eac1` (PR #169) |
+| M2-Planet | `https://github.com/oriansj/M2-Planet.git` | `4daf71fe79fba8f3c322d854fd64727a79d18498` |
+| M2-Planet (Mes 0.28 only) | `https://github.com/oriansj/M2-Planet.git` | `ebfecc2fcb2c66925b94bdd4aa11fd6ac48bb172` |
 | mescc-tools | `https://github.com/oriansj/mescc-tools.git` | `d59464d2641de8a90032ad2456bdb34b4db3436a` |
-| mescc-tools-extra | `https://github.com/oriansj/mescc-tools-extra.git` | `651d4006076ceb9fe6fca17ecf6a4ecb355c6730` (PR #30) |
-| M2libc (all copies) | `https://github.com/oriansj/M2libc.git` | `b83e1243fb28aaf9e56ce53bd1da292d53c4c405` (PR #125) |
+| mescc-tools-extra | `https://github.com/oriansj/mescc-tools-extra.git` | `d1d814602d83226c5a5e597e13dc8013a005ce76` |
+| M2libc (all copies) | `https://github.com/oriansj/M2libc.git` | `de1a0af5fa79de6eebe5605354f990720cb134de` |
 | M2-Mesoplanet | `https://github.com/oriansj/M2-Mesoplanet.git` | `e9d604c1fe3430109939176eb38a5814845380f9` |
 | bootstrap-seeds | `https://github.com/oriansj/bootstrap-seeds.git` | `cedec6b8066d1db229b6c77d42d120a23c6980ed` |
 | stage0-posix-x86 | `https://github.com/oriansj/stage0-posix-x86.git` | `14721630c8d3e4a7de943e27488d0d582788837f` |
@@ -50,7 +50,8 @@ hex0 -> cc_x86 -> M2 -> M1/hex2 -> x86/bin/bake
 ```
 
 This pin set passed a fresh source preparation and end-to-end build with
-`UPDATE_CHECKSUMS=False`, ending in `/usr/bin/bash: OK`. The resulting bash is
+`UPDATE_CHECKSUMS=False`, verifying 138 checksum entries and ending in
+`/usr/bin/bash: OK`. A smoke test also passed with the resulting Bash. The resulting bash is
 byte-identical to upstream's expected build:
 
 ```text
@@ -59,18 +60,15 @@ byte-identical to upstream's expected build:
 
 The Mes recipe unlinks the SRFI-9 destination symlinks before copying their
 referents, avoiding source truncation with the corrected libc stream behavior.
-The local run passed 137 checksum entries with recording disabled. Shellcheck,
-a smoke test of the bootstrapped bash, and native mescc-tools/bake tests passed.
+Mes 0.28 retains a separately built M2-Planet because its source expects
+unscaled pointer arithmetic. The current compiler is used elsewhere, with
+obsolete pointer scaling workarounds removed from `wrap` and `unbz2`.
 The Mes M2 input list matches all 105 inputs, in order, from the release's
 `kaem.run`. The Mes interpreter and adapted kexec checksum overlays match actual
 bootstrap artifacts; Mes libraries and other downstream checksums match upstream.
 
-The pinned AMD64 and AArch64 stage0 toolchains reproduce 19 checked binary
-hashes each. The AArch64 M1 and GAS compiler regression suites also passed.
-
-RISC-V validation is deferred. Its recipe ports are not certified with these
-pins, and its upstream answer lists have not been regenerated; those targets
-still need a validated checksum refresh before use.
+Non-x86 validation is deferred for this pin refresh. The AMD64, AArch64 and
+RISC-V answer files have not been refreshed for these pins.
 
 Use a fresh `WORKDIR` when changing pins, and set the same `WORKDIR` for both
 scripts. `TARGET` selects the generated build directory. To record new build
@@ -102,7 +100,7 @@ The full materialized branch audit gives:
 | --- | ---: | ---: | ---: |
 | live-bootstrap | 1950 | 2284 | -334 |
 | live-bootstrap/builder-hex0 | 0 | 0 | +0 |
-| stage0-posix | 177 | 124 | +53 |
+| stage0-posix | 175 | 124 | +51 |
 | stage0-posix/AArch64 | 37 | 240 | -203 |
 | stage0-posix/AMD64 | 11 | 240 | -229 |
 | stage0-posix/M2-Mesoplanet | 0 | 0 | +0 |
@@ -114,13 +112,13 @@ The full materialized branch audit gives:
 | stage0-posix/bootstrap-seeds | 0 | 0 | +0 |
 | stage0-posix/mescc-tools | 1069 | 2520 | -1451 |
 | stage0-posix/mescc-tools/M2libc | 0 | 0 | +0 |
-| stage0-posix/mescc-tools-extra | 9 | 45 | -36 |
+| stage0-posix/mescc-tools-extra | 17 | 75 | -58 |
 | stage0-posix/mescc-tools-extra/M2libc | 0 | 0 | +0 |
 | stage0-posix/riscv32 | 11 | 244 | -233 |
 | stage0-posix/riscv64 | 11 | 240 | -229 |
 | stage0-posix/x86 | 12 | 241 | -229 |
-| stage0-posix/M2-Planet-pr | 0 | 0 | +0 |
-| total | 3287 | 6178 | -2891 |
+| stage0-posix/M2-Planet-mes | 0 | 0 | +0 |
+| total | 3293 | 6208 | -2915 |
 
 The converted package wrappers are removed, not retained alongside their bake
 replacements. All five stage0 architectures share the full-tool rebuild and
@@ -129,7 +127,7 @@ interpreter is removed, including its build/install hooks and obsolete tests.
 Seed/minimal kaem remains necessary to bootstrap bake.
 
 These are complete source deltas against each dependency's pinned checkout,
-including new regression tests and documentation. The copied PR compiler is
+including new regression tests and documentation. The copied Mes compatibility compiler is
 compared against its exact archived commit. Gitlinks are excluded from parent
 rows; nested dependencies are counted separately. Generated build outputs and
 the textual size of the patch files are not counted.

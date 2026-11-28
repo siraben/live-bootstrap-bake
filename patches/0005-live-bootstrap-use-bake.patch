@@ -127,12 +127,12 @@ index 348ec23..096baab
 +./${ARCH_DIR}/bin/catm seed-full.bake /steps/bootstrap.cfg /steps/env seed.bake
 +./${ARCH_DIR}/bin/bake --file seed-full.bake all
 diff --git a/seed/configurator.x86.checksums b/seed/configurator.x86.checksums
-index b1f037b..2585273 100644
+index b1f037b..140535b 100644
 --- a/seed/configurator.x86.checksums
 +++ b/seed/configurator.x86.checksums
 @@ -1 +1 @@
 -87bd49d43cbd73a12ba50d26d6aa370bdc4b86bbbd7761b4138e3d39d8b307fd  configurator
-+57342f1a00827ac1c0f3483626c294b74f145a2015e60fbda9dd5f18e0e07803  configurator
++fc45ef09cd6dff38625722b69b0f0d038c014d928c8170055bd19bf9b91c22c7  configurator
 diff --git a/seed/preseeded.kaem b/seed/preseeded.kaem
 deleted file mode 100755
 index 0d92eaa..0000000
@@ -509,12 +509,12 @@ index 4fed61e..31116be 100644
 -13f1d4db2e248fe736ee20ef99826cbdcb28557d5109054869ceff7b6844ade3  script-generator
 +08c1aeb379fcb9d3819bd13561fe1c547f0480b854545561c5f2551cf0a6a58b  script-generator
 diff --git a/seed/script-generator.x86.checksums b/seed/script-generator.x86.checksums
-index 36175af..c890cfd 100644
+index 36175af..f374186 100644
 --- a/seed/script-generator.x86.checksums
 +++ b/seed/script-generator.x86.checksums
 @@ -1 +1 @@
 -fbec25d987c89e66fd7dd89d780be0629bab84f78ebf1878fd2528fca9e46c45  script-generator
-+c2e35d28c7704d406a410e1049946c870f23ede832c0f8c3851b54a09e3863ae  script-generator
++83d7e2cf031b29229b7f2305dcc32a7f82f57936bc0e339b6c671ab3a19684c2  script-generator
 diff --git a/seed/seed.kaem b/seed/seed.bake
 old mode 100755
 new mode 100644
@@ -783,12 +783,12 @@ index cf0863f..66571f8 100644
  -		-f /bin/ranlib -o -f /usr/ccs/bin/ranlib ) ; then \
  -		echo $(RANLIB) libbz2.a ; \
 diff --git a/steps/checksum-transcriber-1.0/checksum-transcriber-1.0.x86.checksums b/steps/checksum-transcriber-1.0/checksum-transcriber-1.0.x86.checksums
-index 269f907..8f857fd 100644
+index 269f907..9c8f04b 100644
 --- a/steps/checksum-transcriber-1.0/checksum-transcriber-1.0.x86.checksums
 +++ b/steps/checksum-transcriber-1.0/checksum-transcriber-1.0.x86.checksums
 @@ -1 +1 @@
 -3b43fcfe665d48c7041292bc78b3de0c5e7fe17fab425837bc5c596856d20bf8  /usr/bin/checksum-transcriber
-+ea1594daa0d6046707aeb8a9cf520357860a7cb127ce8e542a377febb94697e3  /usr/bin/checksum-transcriber
++562f6b43e949ffed144075c1bcae6df2ce7e4794c7d78023bc4eaad8a5a7f035  /usr/bin/checksum-transcriber
 diff --git a/steps/checksum-transcriber-1.0/pass1.bake b/steps/checksum-transcriber-1.0/pass1.bake
 new file mode 100644
 index 0000000..1051f31
@@ -2550,7 +2550,7 @@ index c30cf4e..18ccd6c 100644
  494f184a87175abc485a898c250c3831b2b5dcf5aead46591e00b39d1c5529fc  /usr/lib/x86-mes/crt1.o
 diff --git a/steps/mes-0.28/pass1.bake b/steps/mes-0.28/pass1.bake
 new file mode 100644
-index 0000000..b4fe40e
+index 0000000..0230cd0
 --- /dev/null
 +++ b/steps/mes-0.28/pass1.bake
 @@ -0,0 +1,187 @@
@@ -2614,7 +2614,7 @@ index 0000000..b4fe40e
 +cp mes/module/srfi/srfi-9-struct.mes mes/module/srfi/srfi-9.mes
 +cp mes/module/srfi/srfi-9/gnu-struct.mes mes/module/srfi/srfi-9/gnu.mes
 +mkdir -p m2
-+M2-Planet --debug --architecture ${stage0_cpu} -D __${cc_cpu}__=1 -D __linux__=1 ${MES_M2_FILES} -o m2/mes.M1
++/${ARCH_DIR}/bin/M2-Planet-mes --debug --architecture ${stage0_cpu} -D __${cc_cpu}__=1 -D __linux__=1 ${MES_M2_FILES} -o m2/mes.M1
 +blood-elf ${blood_elf_flag} --little-endian m2/mes.M1 -o m2/mes.blood-elf-M1
 +M1 --architecture ${stage0_cpu} --little-endian lib/m2/${MES_ARCH}/${MES_ARCH}_defs.M1 lib/${MES_ARCH}-mes/${MES_ARCH}.M1 lib/linux/${MES_ARCH}-mes-m2/crt1.M1 m2/mes.M1 m2/mes.blood-elf-M1 -o m2/mes.hex2
 +mkdir -p bin
@@ -3385,12 +3385,12 @@ index f809f45..1991e8e 100644
 -dc72b76c8835b1a08b1ecaa2ab8e9179c290805dd2c8bf3636004f375948c238  /usr/bin/simple-patch
 +69ebc57948328a35bd1b711491c28f81b9e7769de49d5bdb0d4ecb0263c15d2d  /usr/bin/simple-patch
 diff --git a/steps/simple-patch-1.0/simple-patch-1.0.x86.checksums b/steps/simple-patch-1.0/simple-patch-1.0.x86.checksums
-index de5f92d..34b9593 100644
+index de5f92d..deb47df 100644
 --- a/steps/simple-patch-1.0/simple-patch-1.0.x86.checksums
 +++ b/steps/simple-patch-1.0/simple-patch-1.0.x86.checksums
 @@ -1 +1 @@
 -887c9270655ceb8a07b7b244d893ba9d0377d66bacd85b4cf9ceb28e5884000f  /usr/bin/simple-patch
-+d4c2278fcc525b2dc0fbb4086a27aa3af4e1df7e5eb6dc110c4b22f03544432a  /usr/bin/simple-patch
++6cb6c3f3083968fefa498c48e777afcde75b46100c896521e4e5f58d53de9761  /usr/bin/simple-patch
 diff --git a/steps/simple-patch-1.0/src/simple-patch.c b/steps/simple-patch-1.0/src/simple-patch.c
 index ed6faea..0f930b7 100644
 --- a/steps/simple-patch-1.0/src/simple-patch.c

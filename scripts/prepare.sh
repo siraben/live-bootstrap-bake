@@ -69,11 +69,11 @@ for project in "$STAGE0/M2-Planet" "$STAGE0/mescc-tools" \
 	checkout_ref "$project/M2libc" "$M2LIBC_REF"
 done
 
-git -C "$STAGE0/M2-Planet" fetch origin "$M2_PLANET_REF"
-git -C "$STAGE0/M2-Planet" rev-parse FETCH_HEAD > "$WORKDIR/M2-Planet-pr.commit"
-rm -rf "$STAGE0/M2-Planet-pr"
-mkdir -p "$STAGE0/M2-Planet-pr"
-git -C "$STAGE0/M2-Planet" archive FETCH_HEAD | tar -x -C "$STAGE0/M2-Planet-pr"
+git -C "$STAGE0/M2-Planet" fetch origin "$M2_PLANET_MES_REF"
+git -C "$STAGE0/M2-Planet" rev-parse FETCH_HEAD > "$WORKDIR/M2-Planet-mes.commit"
+rm -rf "$STAGE0/M2-Planet-mes"
+mkdir -p "$STAGE0/M2-Planet-mes"
+git -C "$STAGE0/M2-Planet" archive FETCH_HEAD | tar -x -C "$STAGE0/M2-Planet-mes"
 
 apply_patch_once "$STAGE0/mescc-tools" "$ROOT/patches/0001-mescc-tools-add-bake.patch"
 apply_patch_once "$STAGE0/mescc-tools-extra" "$ROOT/patches/0002-mescc-tools-extra-use-bake.patch"

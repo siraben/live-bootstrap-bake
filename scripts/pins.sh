@@ -1,17 +1,15 @@
 # shellcheck shell=sh
 # Exact source snapshots; environment overrides are supported by prepare.sh.
 # Latest pinned upstream master.
-LIVE_BASE=${LIVE_BASE:-8b5297ecae74ecd88a5af62e822379e5f18ca2b6}
+LIVE_BASE=${LIVE_BASE:-a49273cbb5c381b851198bc1e53c294702f4f7c9}
 BUILDER_HEX0_REF=${BUILDER_HEX0_REF:-b8a2047910d47c62fe65bcd762f6c747c45c7549}
 STAGE0_BASE=${STAGE0_BASE:-643598041bf7639883874fe2cdc9d9693c9b03d5}
-M2_PLANET_BASE=${M2_PLANET_BASE:-ebfecc2fcb2c66925b94bdd4aa11fd6ac48bb172}
-# The temporary wrap compiler needs the still-unmerged grammar PR #169.
-M2_PLANET_REF=${M2_PLANET_REF:-4d2a14d793d6abcc5474b123d7714e6c13f2eac1}
+M2_PLANET_BASE=${M2_PLANET_BASE:-4daf71fe79fba8f3c322d854fd64727a79d18498}
+# Mes 0.28 still assumes unscaled pointer arithmetic in its M2 source path.
+M2_PLANET_MES_REF=${M2_PLANET_MES_REF:-ebfecc2fcb2c66925b94bdd4aa11fd6ac48bb172}
 MESCC_BASE=${MESCC_BASE:-d59464d2641de8a90032ad2456bdb34b4db3436a}
-# PR #30 removes wrap's workaround for the old compiler's pointer arithmetic.
-MESCC_EXTRA_REF=${MESCC_EXTRA_REF:-651d4006076ceb9fe6fca17ecf6a4ecb355c6730}
-# PR #125 supplies the corrected streams and ARM runtime used by PR #30.
-M2LIBC_REF=${M2LIBC_REF:-b83e1243fb28aaf9e56ce53bd1da292d53c4c405}
+MESCC_EXTRA_REF=${MESCC_EXTRA_REF:-d1d814602d83226c5a5e597e13dc8013a005ce76}
+M2LIBC_REF=${M2LIBC_REF:-de1a0af5fa79de6eebe5605354f990720cb134de}
 M2_MESOPLANET_REF=${M2_MESOPLANET_REF:-e9d604c1fe3430109939176eb38a5814845380f9}
 BOOTSTRAP_SEEDS_REF=${BOOTSTRAP_SEEDS_REF:-cedec6b8066d1db229b6c77d42d120a23c6980ed}
 X86_BASE=${X86_BASE:-14721630c8d3e4a7de943e27488d0d582788837f}

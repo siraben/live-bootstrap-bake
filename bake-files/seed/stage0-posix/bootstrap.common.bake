@@ -16,18 +16,15 @@ cd mescc-tools-extra
 ${BINDIR}/bake --file mescc-tools-extra.bake tools
 cd ..
 
-: M2-Planet-pr mescc-tools-extra
-./${ARCH_DIR}/bin/bake --file mescc-tools-full.bake M2-Planet-pr
-
-: wrap M2-Planet-pr
+: wrap mescc-tools-extra
 cd mescc-tools-extra
 ${BINDIR}/bake --file mescc-tools-extra.bake wrap
 cd ..
 
-: M2-Planet wrap
-./${ARCH_DIR}/bin/bake --file mescc-tools-full.bake M2-Planet
+: M2-Planet-mes wrap
+./${ARCH_DIR}/bin/bake --file mescc-tools-full.bake M2-Planet-mes
 
-: check M2-Planet
+: check M2-Planet-mes
 ./${ARCH_DIR}/bin/sha256sum -c ${ARCH}.answers
 
 : after check

@@ -42,7 +42,7 @@ def repository_delta(repo, children):
     excluded = {name for name, _ in children}
     if repo == STAGE0:
         # This is an immutable dependency snapshot, audited separately below.
-        excluded.add("M2-Planet-pr")
+        excluded.add("M2-Planet-mes")
 
     def included(name):
         return not any(name == p or name.startswith(p + "/") for p in excluded)
@@ -60,9 +60,9 @@ def repository_delta(repo, children):
 
 
 def copied_compiler_delta():
-    """Compare materialized PR sources against their exact source snapshot."""
-    copied = STAGE0 / "M2-Planet-pr"
-    marker = WORKDIR / "M2-Planet-pr.commit"
+    """Compare materialized Mes compiler sources against their exact source snapshot."""
+    copied = STAGE0 / "M2-Planet-mes"
+    marker = WORKDIR / "M2-Planet-mes.commit"
     if not marker.exists():
         raise SystemExit("compiler snapshot marker missing; run prepare.sh in a fresh WORKDIR")
     revision = marker.read_text().strip()
@@ -104,7 +104,7 @@ def main():
             visit(label, child)
         if repo == STAGE0:
             added, deleted = copied_compiler_delta()
-            rows.append((name + "/M2-Planet-pr", added, deleted))
+            rows.append((name + "/M2-Planet-mes", added, deleted))
 
     visit("live-bootstrap", WORK)
     print("| area | added | deleted | delta |")

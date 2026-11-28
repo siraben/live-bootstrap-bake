@@ -58,7 +58,7 @@ rm mes/module/srfi/srfi-9.mes mes/module/srfi/srfi-9/gnu.mes
 cp mes/module/srfi/srfi-9-struct.mes mes/module/srfi/srfi-9.mes
 cp mes/module/srfi/srfi-9/gnu-struct.mes mes/module/srfi/srfi-9/gnu.mes
 mkdir -p m2
-M2-Planet --debug --architecture ${stage0_cpu} -D __${cc_cpu}__=1 -D __linux__=1 ${MES_M2_FILES} -o m2/mes.M1
+/${ARCH_DIR}/bin/M2-Planet-mes --debug --architecture ${stage0_cpu} -D __${cc_cpu}__=1 -D __linux__=1 ${MES_M2_FILES} -o m2/mes.M1
 blood-elf ${blood_elf_flag} --little-endian m2/mes.M1 -o m2/mes.blood-elf-M1
 M1 --architecture ${stage0_cpu} --little-endian lib/m2/${MES_ARCH}/${MES_ARCH}_defs.M1 lib/${MES_ARCH}-mes/${MES_ARCH}.M1 lib/linux/${MES_ARCH}-mes-m2/crt1.M1 m2/mes.M1 m2/mes.blood-elf-M1 -o m2/mes.hex2
 mkdir -p bin
