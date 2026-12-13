@@ -30,7 +30,7 @@ index 84cdd8d..0000000
 -Avoid as there be dragons here.
 diff --git a/Kaem/kaem.c b/Kaem/kaem.c
 deleted file mode 100644
-index 66686a5..0000000
+index c22a5bc..0000000
 --- a/Kaem/kaem.c
 +++ /dev/null
 @@ -1,1504 +0,0 @@
@@ -879,10 +879,10 @@ index 66686a5..0000000
 -	/* Do not check for successful exit status */
 -	int if_status = _execute(script, argv);
 -	old_VERBOSE = VERBOSE;
--	VERBOSE = VERBOSE && !if_status;
 -
 -	do
 -	{
+-		VERBOSE = old_VERBOSE && !if_status;
 -		index = collect_command(script, argv);
 -		require(index != -1, "Unexpected EOF, improperly terminated if statement.\n");
 -
@@ -1761,10 +1761,10 @@ index c1ff1de..0000000
 -	cp $^ $(bindir)
 diff --git a/Kaem/test.sh b/Kaem/test.sh
 deleted file mode 100755
-index 2b67546..0000000
+index 74976f9..0000000
 --- a/Kaem/test.sh
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,43 +0,0 @@
 -#!/usr/bin/env bash
 -# Copyright (C) 2020 fosslinux
 -# This file is part of mescc-tools.
@@ -1804,6 +1804,7 @@ index 2b67546..0000000
 -LANG=C ../bin/kaem -f "test/test18/kaem.test" >| "test/results/test18-output"
 -LANG=C ../bin/kaem --non-strict -f "test/test19/kaem.test" >| "test/results/test19-output"
 -LANG=C ../bin/kaem -f "test/test20/kaem.test" >| "test/results/test20-output"
+-LANG=C ../bin/kaem -f "test/test21/kaem.test" >| "test/results/test21-output"
 -. ../sha256.sh
 -sha256_check test/test.answers
 -echo "kaem tests complete"
@@ -1816,10 +1817,10 @@ index fbca225..0000000
 -results/
 diff --git a/Kaem/test/test.answers b/Kaem/test/test.answers
 deleted file mode 100644
-index cd3ea51..0000000
+index 3ce37d0..0000000
 --- a/Kaem/test/test.answers
 +++ /dev/null
-@@ -1,21 +0,0 @@
+@@ -1,22 +0,0 @@
 -e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  test/results/test00-output
 -27e6f695d734689575e2a063b77668a1fab9c7a83071134630f6a02ebf697592  test/results/test01-output
 -98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4  test/results/test02-output
@@ -1841,6 +1842,7 @@ index cd3ea51..0000000
 -e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  test/results/test18-output
 -e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  test/results/test19-output
 -01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  test/results/test20-output
+-a2df467c6a362d2151fb2be5ea3acdbf8f3ea5340be8341015fce25f57383951  test/results/test21-output
 diff --git a/Kaem/test/test00/kaem.test b/Kaem/test/test00/kaem.test
 deleted file mode 100644
 index 93def84..0000000
@@ -2306,6 +2308,22 @@ index 46445d8..0000000
 +++ /dev/null
 @@ -1 +0,0 @@
 -echo $@
+diff --git a/Kaem/test/test21/kaem.test b/Kaem/test/test21/kaem.test
+deleted file mode 100644
+index c43121d..0000000
+--- a/Kaem/test/test21/kaem.test
++++ /dev/null
+@@ -1,10 +0,0 @@
+-set -ex
+-
+-if
+-then
+-    echo donethen
+-else
+-    echo doneelse
+-fi
+-echo done
+-
 diff --git a/Kaem/variable.c b/Kaem/variable.c
 deleted file mode 100644
 index b40111c..0000000
