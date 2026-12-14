@@ -11,9 +11,9 @@ revisions:
 | live-bootstrap | `https://github.com/fosslinux/live-bootstrap.git` | `390b0f2633f1fbcf0da8120fae580df6ab81e178` (master) |
 | builder-hex0 | `https://github.com/ironmeld/builder-hex0.git` | `b8a2047910d47c62fe65bcd762f6c747c45c7549` |
 | stage0-posix | `https://github.com/oriansj/stage0-posix.git` | `643598041bf7639883874fe2cdc9d9693c9b03d5` |
-| M2-Planet | `https://github.com/oriansj/M2-Planet.git` | `9be694c499dcc6d60f5869025849d291b9e3efc8` |
+| M2-Planet | `https://github.com/oriansj/M2-Planet.git` | `9ec3e3a4589120a9427e33ceb253bd6e86e08dc5` |
 | M2-Planet (Mes 0.28 only) | `https://github.com/oriansj/M2-Planet.git` | `ebfecc2fcb2c66925b94bdd4aa11fd6ac48bb172` |
-| mescc-tools | `https://github.com/oriansj/mescc-tools.git` | `e87ce28d80f07c6e4991542a33ff5768202abac6` |
+| mescc-tools | `https://github.com/oriansj/mescc-tools.git` | `76e9d5f35dc965f383f325b5f3352d6154f31e81` |
 | mescc-tools-extra | `https://github.com/oriansj/mescc-tools-extra.git` | `becf319697f2481c6bde1fa6876b962becd1e3ab` |
 | M2libc (all copies) | `https://github.com/oriansj/M2libc.git` | `c5dd5eccb2b149c22d08ca4ff6ac4fc0688783c6` |
 | M2-Mesoplanet | `https://github.com/oriansj/M2-Mesoplanet.git` | `e9d604c1fe3430109939176eb38a5814845380f9` |

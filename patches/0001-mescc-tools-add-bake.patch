@@ -3599,10 +3599,10 @@ index 0000000..9ec727d
 +	return EXIT_SUCCESS;
 +}
 diff --git a/blood-elf.c b/blood-elf.c
-index e2d26cc..3813d61 100644
+index be43aa5..611aab0 100644
 --- a/blood-elf.c
 +++ b/blood-elf.c
-@@ -420,6 +420,14 @@ void setup_strings(int ByteMode)
+@@ -421,6 +421,14 @@ void setup_strings(int ByteMode)
  	twentyfour_32 = setup_string(24, 4, ByteMode);
  }
  
@@ -3617,7 +3617,7 @@ index e2d26cc..3813d61 100644
  /* Standard C main program */
  int main(int argc, char **argv)
  {
-@@ -433,7 +441,6 @@ int main(int argc, char **argv)
+@@ -434,7 +442,6 @@ int main(int argc, char **argv)
  	BigEndian = TRUE;
  	int ByteMode = HEX;
  	int set = FALSE;
@@ -3625,7 +3625,7 @@ index e2d26cc..3813d61 100644
  	struct entry* head;
  
  	int option_index = 1;
-@@ -447,7 +454,7 @@ int main(int argc, char **argv)
+@@ -448,7 +455,7 @@ int main(int argc, char **argv)
  		{
  			fputs("Usage: ", stderr);
  			fputs(argv[0], stderr);
@@ -3634,7 +3634,7 @@ index e2d26cc..3813d61 100644
  			exit(EXIT_SUCCESS);
  		}
  		else if(match(argv[option_index], "--64"))
-@@ -457,10 +464,7 @@ int main(int argc, char **argv)
+@@ -458,10 +465,7 @@ int main(int argc, char **argv)
  		}
  		else if(match(argv[option_index], "-f") || match(argv[option_index], "--file"))
  		{
@@ -3646,7 +3646,7 @@ index e2d26cc..3813d61 100644
  			option_index = option_index + 2;
  		}
  		else if(match(argv[option_index], "-o") || match(argv[option_index], "--output"))
-@@ -523,8 +527,8 @@ int main(int argc, char **argv)
+@@ -524,8 +528,8 @@ int main(int argc, char **argv)
  		}
  		else
  		{
